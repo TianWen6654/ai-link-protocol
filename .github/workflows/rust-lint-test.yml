@@ -39,6 +39,12 @@ jobs:
       CARGO_TERM_COLOR: always
 
     steps:
+      # Allow deep .NET fixture paths during a full Windows checkout.
+      - name: Enable long paths for Git on Windows
+        if: runner.os == 'Windows'
+        working-directory: .
+        shell: pwsh
+        run: git config --global core.longpaths true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false

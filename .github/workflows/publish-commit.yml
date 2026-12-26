@@ -55,6 +55,8 @@ jobs:
           retention-days: 1
 
   publish:
+    # Requires the pkg-pr-new GitHub App on this repository.
+    if: (github.event.repository.fork != true || vars.ENABLE_PKG_PR_NEW == 'true')
     needs: build
     runs-on: ubuntu-latest
     permissions:
