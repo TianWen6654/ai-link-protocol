@@ -48,7 +48,7 @@ jobs:
             core/wasmJsBrowserTest client/wasmJsBrowserTest tools/wasmJsBrowserTest
 
   kotlin-macos:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 60
 
     steps:
